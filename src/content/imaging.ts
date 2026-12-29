@@ -1,19 +1,21 @@
-import type { StaticImageData } from "next/image";
-
+import fakdExample from "@/assets/imaging/fakd-lime.webp";
 import fakdFigure from "@/assets/imaging/fakd-xai.webp";
 import hippocampusFigure from "@/assets/imaging/hippocampus.webp";
+import mravitExample from "@/assets/imaging/mravit-lime.webp";
 import mravitFigure from "@/assets/imaging/mravit-xai.webp";
 import posterPreview from "@/assets/imaging/rerank-rrg-poster.webp";
 import rerankFigure from "@/assets/imaging/rerank-rrg.webp";
 import skinFigure from "@/assets/imaging/skin-lesion.webp";
-import type { Link } from "@/content/more";
+import type { Link, Picture } from "@/content/more";
 
 // Content for /medical-imaging. Papers take their title, authors, venue and paper link from publications.ts.
 
-export type Figure = { src: StaticImageData; alt: string; caption?: string };
+export type Figure = Picture & { caption?: string };
 
 type Body = {
     figure: Figure;
+    /** Real images with the model's explanation, shown under the diagram. */
+    example?: Figure;
     problem: string;
     approach: string;
     /** Give the condition a number was measured under, not only the number. */
@@ -26,7 +28,6 @@ export type ImagingProject = Body & { id: string; title: string; meta: string };
 
 const repo = (name: string) => `https://github.com/pr0ximaCent/${name}`;
 
-/** The first paper is shown across the full width, the others side by side. */
 export const imagingPapers: ImagingPaper[] = [
     {
         pubId: "rerank-rrg",
@@ -45,8 +46,7 @@ export const imagingPapers: ImagingPaper[] = [
         ],
         poster: {
             src: posterPreview,
-            alt: "Conference poster for Rerank-RRG",
-            caption: "Poster at ICCIT 2026, Top 10 Poster Presenter Award",
+            alt: "Conference poster for Rerank-RRG, opens the PDF",
             href: "/rerank-rrg-poster.pdf",
         },
     },
@@ -55,6 +55,11 @@ export const imagingPapers: ImagingPaper[] = [
         figure: {
             src: mravitFigure,
             alt: "MRAViT-XAI architecture: a vision transformer followed by multi-resolution attention, cross-scale attention and a classification head",
+        },
+        example: {
+            src: mravitExample,
+            alt: "Two lung cancer tissue images, each next to a copy with the regions that supported the prediction in green",
+            caption: "Lung tissue and LIME explanations. Green regions pushed the model towards its answer.",
         },
         problem:
             "In a tissue image, both the shape of single cells and their arrangement matter. A standard vision transformer cuts the image into patches of one size and has no built-in way to combine scales.",
@@ -68,6 +73,12 @@ export const imagingPapers: ImagingPaper[] = [
         figure: {
             src: fakdFigure,
             alt: "FAKD-XAI training: a ResNet-50 teacher guides a MobileNetV3 student through its outputs and its feature maps",
+        },
+        example: {
+            src: fakdExample,
+            alt: "A brain MRI slice with a glioma, and the regions that supported and opposed the prediction in green and red",
+            caption:
+                "A glioma and its LIME explanation. Green pushed towards the answer, red against. The green area only touches the tumor's edge, so a correct answer doesn't show that the model found the tumor.",
         },
         problem:
             "Networks that classify brain tumors well in MRI are often too large for the hardware a small clinic has, and they don't show what a decision was based on.",

@@ -1,7 +1,20 @@
+import type { StaticImageData } from "next/image";
+
+import docchat from "@/assets/projects/docchat.webp";
+import eyeOfTheCosmos from "@/assets/projects/eye-of-the-cosmos.webp";
+import finchain from "@/assets/projects/finchain.webp";
+import greyMatter from "@/assets/projects/grey-matter.webp";
+import imaco from "@/assets/projects/imaco.webp";
+import optipulse from "@/assets/projects/optipulse.webp";
+import symptoscan from "@/assets/projects/symptoscan.webp";
+import voiceAgent from "@/assets/projects/voice-agent.webp";
+
 // Content for the secondary pages (/projects, /activities, /honors), taken from the Google Site and reconciled with the
 // latest CV. Where the two disagreed on dates or titles, the CV wins.
 
 export type Link = { label: string; href: string };
+
+export type Picture = { src: StaticImageData; alt: string };
 
 export type Item = {
     title: string;
@@ -14,6 +27,8 @@ export type Item = {
     bullets?: string[];
     tags?: string[];
     links?: Link[];
+    /** Shown on top of the card on /projects. Save it as 1120 x 630 WebP. */
+    image?: Picture;
 };
 
 const drive = (id: string) => `https://drive.google.com/file/d/${id}/view`;
@@ -24,6 +39,7 @@ const youtube = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 export const projects: Item[] = [
     {
         title: "Grey Matter",
+        image: { src: greyMatter, alt: "Grey Matter home page: explore research and collaborations" },
         org: "HackCSB Hackathon, Coding Shikhbe Bangladesh",
         badge: "Global runner-up of 116 submissions",
         body: "Bangladesh's first unified research platform. Find researchers by university, department, h-index, i10-index, rank and publication history; discover and compare journals worldwide by region and subject; and follow beginner-friendly guidance from choosing a topic to publishing.",
@@ -36,6 +52,7 @@ export const projects: Item[] = [
     },
     {
         title: "Eye of the Cosmos",
+        image: { src: eyeOfTheCosmos, alt: "Mission Architect, a telescope game inside the Eye of the Cosmos app" },
         org: "NASA Space Apps Challenge Bangladesh 2024, Team Artemis",
         badge: "Top 50, on-site national round",
         body: "An interactive app about the James Webb Space Telescope, built in a 36-hour hackathon. It pairs JWST discoveries with 3D visuals, storytelling and music, with educational games for all ages.",
@@ -50,12 +67,14 @@ export const projects: Item[] = [
     },
     {
         title: "Ultra-Low-Latency AI Voice Agent",
+        image: { src: voiceAgent, alt: "Microphone audio goes through WebSocket and Pipecat to the Gemini Live API, which replies and updates forms" },
         body: "A full-stack voice agent that streams microphone audio straight to the Gemini Live API through a Pipecat pipeline, skipping a separate transcription step. Sub-100 ms voice-to-voice latency, under 200 ms form responses, interruption-aware commands, and recovery from dropped connections.",
         tags: ["Gemini Live API", "Pipecat", "FastAPI", "WebSocket", "Next.js", "TypeScript"],
         links: [{ label: "Code", href: "https://github.com/pr0ximaCent/Ultra-Low-Latency-AI-Voice-Agent" }],
     },
     {
         title: "FinChain",
+        image: { src: finchain, alt: "FinChain dashboard with total spending, categories and latest transactions" },
         org: "Chat-driven expense tracker",
         body: "Log expenses by typing naturally in English, Bangla or a mix of both. LangChain and Flan-T5 extract the details, Pinecone powers semantic search over spending, and REST APIs serve parsing and analytics.",
         tags: ["LangChain", "Flan-T5", "Groq", "FastAPI", "Next.js", "MongoDB", "Pinecone"],
@@ -63,6 +82,7 @@ export const projects: Item[] = [
     },
     {
         title: "DocChat",
+        image: { src: docchat, alt: "PDFs and web pages go through LangChain to Groq or Gemini, which answers in conversation" },
         org: "Conversational assistant for documents and websites",
         body: "Ask questions about PDFs and web pages in conversation.",
         tags: ["LangChain", "Groq", "Gemini", "Streamlit"],
@@ -70,6 +90,7 @@ export const projects: Item[] = [
     },
     {
         title: "SymptoScan",
+        image: { src: symptoscan, alt: "SymptoScan home page" },
         org: "AI symptom checker",
         body: "A health app that predicts 41 diseases from reported symptoms with a Hugging Face model, with health-education features that encourage preventive care.",
         tags: ["Hugging Face"],
@@ -77,6 +98,7 @@ export const projects: Item[] = [
     },
     {
         title: "Optipulse",
+        image: { src: optipulse, alt: "Optipulse form for detecting anomalies in telecom data" },
         org: "Telecom enterprise analytics",
         body: "Regression and unsupervised learning for anomaly detection, customer segmentation and satisfaction analysis across latency, churn, packet loss, signal strength, streaming latency and watch time, with automated visualizations for business decisions.",
         tags: ["Machine learning", "Streamlit"],
@@ -84,6 +106,7 @@ export const projects: Item[] = [
     },
     {
         title: "Imaco",
+        image: { src: imaco, alt: "A photo goes through a VGG16 encoder and an LSTM decoder to become a caption" },
         org: "Image caption generator",
         body: "CNN-based image captioning with a VGG16 encoder and an LSTM decoder, trained on the MIMOSA dataset.",
         tags: ["VGG16", "LSTM", "Streamlit"],

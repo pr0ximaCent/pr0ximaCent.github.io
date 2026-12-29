@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function MedicalImagingPage() {
-    const [lead, ...papers] = imagingPapers;
     return (
         <PageShell
             current="medical-imaging"
@@ -21,15 +20,14 @@ export default function MedicalImagingPage() {
             intro="Models that read X-rays, tissue slides, MRI scans and skin photos, and ways to check whether their answers rest on what the image shows."
         >
             <Section id="papers" title="Papers">
-                <ImagingCard entry={lead} wide />
-                <div className="mt-16 grid gap-x-9 gap-y-16 border-t border-rule pt-14 md:grid-cols-2">
-                    {papers.map((p) => (
+                <div className="grid gap-6 md:grid-cols-2">
+                    {imagingPapers.map((p) => (
                         <ImagingCard key={p.pubId} entry={p} />
                     ))}
                 </div>
             </Section>
             <Section id="projects" title="Independent projects">
-                <div className="grid gap-x-9 gap-y-16 md:grid-cols-2">
+                <div className="grid gap-6 md:grid-cols-2">
                     {imagingProjects.map((p) => (
                         <ImagingCard key={p.id} entry={p} />
                     ))}
