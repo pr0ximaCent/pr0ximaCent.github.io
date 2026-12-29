@@ -18,8 +18,8 @@ All text lives in `src/content/`. Components only lay it out.
 | `profile.ts` | Your intro line and links, the research question, the four chapters (Measure, Explain, Ground, Learn) and the evidence in each, experience, and the short honors list |
 | `publications.ts` | Every paper. The counts on the page ("9 published", "1 under review") are computed from this list, and chapters refer to papers by `id`. |
 | `tour.ts` | What the avatar says at each stop, and which element it scrolls to (`target` is an element `id`). |
-| `imaging.ts` | The `/medical-imaging` page: figures, problem, approach, result and links. Papers take their title, authors and venue from `publications.ts`; figures live in `src/assets/imaging/`. |
-| `more.ts` | The secondary pages: `/projects`, `/activities` (leadership, teaching, volunteering, training, competitive programming, certifications) and `/honors` (the full archive). The tour doesn't visit these. |
+| `imaging.ts` | The `/medical-imaging` page: figures, problem, approach, result and links. Papers take their title, authors and venue from `publications.ts`; pictures live in `src/assets/imaging/`. |
+| `more.ts` | The secondary pages: `/projects` (cards with a picture from `src/assets/projects/`), `/activities` (leadership, teaching, volunteering, training, competitive programming, certifications) and `/honors` (the full archive). The tour doesn't visit these. |
 
 A paper that was given at a conference but isn't in the proceedings yet has the status `presented`.
 
