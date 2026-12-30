@@ -3,9 +3,9 @@ import { useId } from "react";
 
 import type { AvatarSprites, Expression } from "@/content/tour";
 
-// Cartoon portrait of Sabik, three-quarter view facing the speech bubble: slicked-back wavy hair with a lock on the
-// forehead, trimmed beard line with goatee, lavender collared shirt. Fixed colors so it looks the same in both themes;
-// only the hair outline uses --avatar-rim, which lightens in dark mode.
+// Cartoon portrait of Sabik, facing the viewer: swept-back wavy hair with a lock on the forehead, trimmed beard,
+// lavender collared shirt. Head, neck and shoulders share one center line (x = 54). Fixed colors so it looks the same
+// in both themes; only the hair outline uses --avatar-rim, which lightens in dark mode.
 const C = {
     ink: "#2a1b17",
     skin: "#cd9675",
@@ -27,79 +27,59 @@ const C = {
 
 const line = { stroke: C.ink, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
+const face =
+    "M30.4 52 C30.4 38 41 32 54 32 C67 32 77.6 38 77.6 52 C78 62 77.6 71 74 79 C70 88 62 95.4 54 95.4 C46 95.4 38 88 34 79 C30.4 71 30 62 30.4 52 Z";
+const hair =
+    "M30.4 59 C26 54 23.6 45 25.6 36 C23.6 27 29 18.6 37 17 C42 10.6 52 9 58 12 C67 9.4 77 14.6 79.6 23 C85 29 86 38 83 45 C83 51 80.6 56 77.6 59 C78 53 76.4 48.6 73 45.4 C66 47.4 58 46 52 41.6 C47 45.4 40 46.6 35.4 46.4 C32 49.6 30.4 54 30.4 59 Z";
+const shirt = "M6 141 C7 122 17 112 34 108 L44 103 Q54 112 64 103 L74 108 C91 112 101 122 102 141 Z";
+
 type Look = { x: number; y: number };
 
-function Eye({
-    white,
-    lash,
-    lower,
-    iris,
-    r,
-    look,
-}: {
-    white: string;
-    lash: string;
-    lower: string;
-    iris: [number, number];
-    r: number;
-    look: Look;
-}) {
-    const [cx, cy] = [iris[0] + look.x, iris[1] + look.y];
+function Eye({ cx, look, lidDrop }: { cx: number; look: Look; lidDrop: number }) {
+    const [x, y] = [cx + look.x, 60.6 + look.y];
     return (
         <g className="avatar-eye">
-            <path d={white} fill={C.eyeWhite} />
-            <circle cx={cx} cy={cy} r={r} fill={C.iris} />
-            <circle cx={cx + 0.2} cy={cy + 0.1} r={r * 0.48} fill={C.pupil} />
-            <circle cx={cx + r * 0.35} cy={cy - r * 0.4} r={r * 0.3} fill={C.eyeWhite} />
-            <path d={lower} fill="none" stroke={C.ink} strokeWidth={0.9} strokeLinecap="round" opacity={0.55} />
-            <path d={lash} fill="none" {...line} strokeWidth={2.3} />
+            <path d={`M${cx - 5.6} 61 Q${cx} 53.6 ${cx + 5.6} 61 Q${cx} 67 ${cx - 5.6} 61 Z`} fill={C.eyeWhite} />
+            <circle cx={x} cy={y} r={3.1} fill={C.iris} />
+            <circle cx={x} cy={y} r={1.5} fill={C.pupil} />
+            <circle cx={x + 1.1} cy={y - 1.2} r={0.95} fill={C.eyeWhite} />
+            <path
+                d={`M${cx - 6} ${60.8 + lidDrop} Q${cx} ${53 + lidDrop} ${cx + 6} ${60.8 + lidDrop}`}
+                fill="none"
+                {...line}
+                strokeWidth={2.2}
+            />
         </g>
     );
 }
 
 const mouths: Record<Expression, React.ReactNode> = {
-    neutral: (
-        <>
-            <path d="M70 80.6 Q75.5 82.6 80.6 79.8" fill="none" {...line} strokeWidth={1.7} />
-            <path
-                d="M73.5 83.2 Q75.8 84 78 82.9"
-                fill="none"
-                stroke={C.skinShade}
-                strokeWidth={1.2}
-                strokeLinecap="round"
-            />
-        </>
-    ),
-    think: (
-        <>
-            <path d="M71.5 81.6 Q75 80.6 78.8 81.4" fill="none" {...line} strokeWidth={1.7} />
-            <path
-                d="M73.5 83.6 Q75.3 84.2 77 83.5"
-                fill="none"
-                stroke={C.skinShade}
-                strokeWidth={1.1}
-                strokeLinecap="round"
-            />
-        </>
-    ),
-    proud: (
-        <>
-            <path d="M70 81.4 Q76 81.6 82 77.6" fill="none" {...line} strokeWidth={1.8} />
-            <path d="M81.4 76.4 Q83 77.4 82.6 79" fill="none" {...line} strokeWidth={1.2} />
-        </>
-    ),
+    neutral: <path d="M47 80.4 Q54 85 61 80.4" fill="none" {...line} strokeWidth={1.9} />,
+    think: <path d="M49 82 Q53.5 80.4 59 81.6" fill="none" {...line} strokeWidth={1.9} />,
+    proud: <path d="M46 80 Q55 86.4 62.4 78.6" fill="none" {...line} strokeWidth={1.9} />,
     wave: (
         <>
             <path
-                d="M68.5 78.6 Q75 79.4 82.2 77.4 Q80.2 87.2 74 86.8 Q69.6 85.8 68.5 78.6 Z"
+                d="M45.6 78.6 Q54 80.4 62.4 78.6 Q61 88 54 88 Q47 88 45.6 78.6 Z"
                 fill={C.mouth}
                 {...line}
                 strokeWidth={1.7}
             />
-            <path d="M69.6 79.2 Q75 79.9 81.2 78.3 L80.6 80.6 Q75 81.6 70.2 81 Z" fill={C.teeth} />
+            <path d="M47 79.6 Q54 81 61 79.6 L60.2 82 Q54 83 47.8 82 Z" fill={C.teeth} />
         </>
     ),
 };
+
+// The raised hand: four fingers and a thumb as thick lines, first in ink for the outline, then in skin on top.
+const hand = [
+    "M104.4 98 L101.6 86",
+    "M107.8 97 L107 82.6",
+    "M111.2 97.4 L112.4 84",
+    "M114 99.4 L117.4 89",
+    "M104 103 L97.6 97",
+];
+const palm = "M103 98 Q109 95 115 99 Q115.6 106 112 110 L105.6 110 Q102.4 105 103 98 Z";
+const arm = "M88 124 C94 134 107 138 109 114";
 
 /** Drawn images (e.g. from Picrew): the expression's frame, alternating with the "talk" frame while speaking. */
 function SpriteAvatar({
@@ -141,13 +121,16 @@ export function Avatar({
 }) {
     const uid = useId();
     if (sprites) return <SpriteAvatar sprites={sprites} expression={expression} talking={talking} />;
-    const look: Look = expression === "think" ? { x: 0.9, y: -1.1 } : { x: 0.5, y: 0 };
-    const nearBrow =
-        expression === "think" ? "M49.5 52.2 C53 49.4 58.6 48.4 64.4 49.6" : "M49.5 54.6 C53 51.8 58.6 50.8 64.4 52";
-    const farBrow =
-        expression === "proud" ? "M72.4 49.8 C76.6 48 81 48 85 50.2" : "M72.4 52 C76.6 50.2 81 50.2 85 52.4";
-    // A smug look lowers the upper lids a little.
-    const lidDrop = expression === "proud" ? 1.2 : 0;
+    const look: Look = expression === "think" ? { x: 1.3, y: -1.7 } : { x: 0.7, y: 0 };
+    // One raised brow for a smug look, both raised a little when thinking.
+    const leftBrow = expression === "think" ? "M36 52 Q42 48 48.6 50.6" : "M36 53 Q42 49 48.6 51.6";
+    const rightBrow =
+        expression === "proud"
+            ? "M59.4 49.6 Q66 45.6 72 50"
+            : expression === "think"
+              ? "M59.4 50.6 Q66 48 72 52"
+              : "M59.4 51.6 Q66 49 72 53";
+    const lidDrop = expression === "proud" ? 1 : 0;
 
     return (
         <svg
@@ -157,188 +140,130 @@ export function Avatar({
         >
             <defs>
                 <clipPath id={`${uid}-shirt`}>
-                    <path d="M8 141 C10 121 24 109 42 104.5 L50 101 C56 105 63 106 69 102 L78 105 C95 109 108 121 112 141 Z" />
+                    <path d={shirt} />
+                </clipPath>
+                <clipPath id={`${uid}-face`}>
+                    <path d={face} />
                 </clipPath>
             </defs>
 
             {/* waving arm, drawn first so the body hides where it joins the shoulder */}
             {expression === "wave" && (
                 <g className="avatar-arm">
-                    <path d="M95 131 C99 119 102 109 105 99" fill="none" {...line} strokeWidth={13} />
-                    <path
-                        d="M95 131 C99 119 102 109 105 99"
-                        fill="none"
-                        stroke={C.shirt}
-                        strokeWidth={9.4}
-                        strokeLinecap="round"
-                    />
-                    <path
-                        d="M100.5 99 C98.5 93 99 87 101 84 L100.5 77.5 C100.3 75.5 103.3 75 103.7 77 L105 83 L105 73.5 C105 71.5 108 71.5 108 73.5 L108.4 82.5 L110.2 74.5 C110.6 72.6 113.5 73.1 113.2 75 L112 83.5 L114.6 78.5 C115.5 76.8 118.2 77.9 117.5 79.8 L114 91 C112.5 97 109 100 104.5 100 C103 100 101.5 99.8 100.5 99 Z"
-                        fill={C.skin}
-                        {...line}
-                        strokeWidth={2}
-                    />
-                    <path
-                        d="M104 92 Q107.5 93.5 110.5 91"
-                        fill="none"
-                        stroke={C.skinShade}
-                        strokeWidth={1.2}
-                        strokeLinecap="round"
-                    />
+                    <path d={arm} fill="none" {...line} strokeWidth={17} />
+                    <path d={arm} fill="none" stroke={C.shirt} strokeWidth={13} strokeLinecap="round" />
+                    <path d={palm} fill={C.skin} {...line} strokeWidth={3.6} />
+                    {hand.map((d) => (
+                        <path key={d} d={d} fill="none" {...line} strokeWidth={6.6} />
+                    ))}
+                    {hand.map((d) => (
+                        <path key={d} d={d} fill="none" stroke={C.skin} strokeWidth={3.8} strokeLinecap="round" />
+                    ))}
+                    <path d={palm} fill={C.skin} />
+                    <path d="M102.6 111.4 L115 111.4" fill="none" {...line} strokeWidth={6.4} />
+                    <path d="M102.6 111.4 L115 111.4" stroke={C.shirtLight} strokeWidth={3} strokeLinecap="round" />
                 </g>
             )}
 
-            {/* lavender collared shirt */}
+            {/* hair behind the head, with the outline of all the hair: from here it cannot cross the forehead */}
+            <path d={hair} fill="none" stroke="var(--avatar-rim)" strokeWidth={4} strokeLinejoin="round" />
             <path
-                d="M8 141 C10 121 24 109 42 104.5 L50 101 C56 105 63 106 69 102 L78 105 C95 109 108 121 112 141 Z"
-                fill={C.shirt}
-                {...line}
+                d="M29 66 C24 58 23 44 27 34 L81 34 C85 44 84 58 79 66 Z"
+                fill={C.hair}
+                stroke="var(--avatar-rim)"
                 strokeWidth={2.2}
+                strokeLinejoin="round"
             />
-            <g clipPath={`url(#${uid}-shirt)`}>
-                <path d="M8 141 C10 123 22 112 36 107 C30 116 27 128 28 141 Z" fill={C.shirtShade} opacity={0.7} />
-                <path d="M84 112 C88 120 89 130 88 141" fill="none" stroke={C.shirtShade} strokeWidth={1.6} />
-                <path d="M36 118 C38 126 38 134 37 141" fill="none" stroke={C.shirtShade} strokeWidth={1.6} />
-            </g>
 
             {/* neck, with the shadow the jaw casts */}
-            <path d="M51 84 L50 103 Q59 108 69 103 L67 89 Z" fill={C.skin} {...line} strokeWidth={2} />
-            <path
-                d="M50.6 87 C56 94 62 95 67.3 92 L67.6 97 C61 100 55 99 50.4 94 Z"
-                fill={C.skinShade}
-                opacity={0.85}
-            />
-            <path d="M50.5 101 L59.5 112.5 L68.5 101.5 Z" fill={C.skin} />
-            <path d="M43 104 L50 99.5 L58 112 L48 110 Z" fill={C.shirtLight} {...line} strokeWidth={1.8} />
-            <path d="M77 104.5 L68.5 100.5 L61 112 L72 111 Z" fill={C.shirtLight} {...line} strokeWidth={1.8} />
-            <path d="M59.8 112.5 L58 141" stroke={C.shirtShade} strokeWidth={1.4} />
-            <circle cx={59.4} cy={120} r={1.3} fill={C.shirtShade} />
-            <circle cx={58.8} cy={131} r={1.3} fill={C.shirtShade} />
+            <path d="M44 86 L43 107 Q54 115 65 107 L64 86 Z" fill={C.skin} {...line} strokeWidth={2} />
+            <path d="M44 90 Q54 103 64 90 L64.4 97 Q54 106 43.6 97 Z" fill={C.skinShade} opacity={0.8} />
 
-            {/* face, turned three-quarters toward the right */}
+            {/* lavender collared shirt */}
+            <path d={shirt} fill={C.shirt} {...line} strokeWidth={2.2} />
+            <g clipPath={`url(#${uid}-shirt)`}>
+                <path d="M0 141 C6 122 16 112 28 108 C21 118 19 130 20 141 Z" fill={C.shirtShade} opacity={0.7} />
+                <path d="M85 122 C88 128 88 134 87 141" fill="none" stroke={C.shirtShade} strokeWidth={1.6} />
+            </g>
+            <path d="M44 103 L54 117 L64 103 Q54 109 44 103 Z" fill={C.skin} />
+            <path d="M43.4 101 L54 117 L44 121 L36.6 106 Z" fill={C.shirtLight} {...line} strokeWidth={1.8} />
+            <path d="M64.6 101 L54 117 L64 121 L71.4 106 Z" fill={C.shirtLight} {...line} strokeWidth={1.8} />
+            <path d="M54 118 L54 141" stroke={C.shirtShade} strokeWidth={1.5} />
+            <circle cx={57} cy={126} r={1.3} fill={C.shirtShade} />
+            <circle cx={57} cy={135} r={1.3} fill={C.shirtShade} />
+
+            {/* ears, then the face over them */}
             <path
-                d="M45 52 C45 38 56 29 68 29 C80 29 88 38 88.5 52 C89 58 90.5 63 88.5 68 C87 78 81 88 73 93 C67 96.5 59 95 53 89 C48 84 45 77 44.5 69 C44.2 63 44.5 57 45 52 Z"
+                d="M31 58 C25.6 55 23.6 60 24.8 65 C25.8 70 28.6 72.6 32 71"
                 fill={C.skin}
                 {...line}
-                strokeWidth={2.2}
+                strokeWidth={2}
             />
+            <path
+                d="M77 58 C82.4 55 84.4 60 83.2 65 C82.2 70 79.4 72.6 76 71"
+                fill={C.skin}
+                {...line}
+                strokeWidth={2}
+            />
+            <path d={face} fill={C.skin} />
 
-            {/* beard line: stubble along the jaw, goatee and a light moustache */}
-            <path
-                d="M45.5 72 C47 81 53 89 61 93 C66 95.5 71 95.5 75 93 C79 90.5 83 85 86 79 C83 83 79 86 75 87.5 C69 89.5 63 89 58 86 C52 82.5 48 78 45.5 72 Z"
-                fill={C.stubble}
-                opacity={0.62}
-            />
-            <path
-                d="M67.6 87.6 C69.6 93 76.4 93 78.6 87.6 C76.4 89.4 69.8 89.4 67.6 87.6 Z"
-                fill={C.stubble}
-                opacity={0.85}
-            />
-            <path
-                d="M70.5 84.6 C72.5 86.6 75.5 86.6 77 84.4 C75 85.2 72.6 85.3 70.5 84.6 Z"
-                fill={C.stubble}
-                opacity={0.75}
-            />
-            <path
-                d="M69.5 77.4 C72.5 75.6 77 75.4 81.5 76.6 C78 76.9 73 77.4 69.5 78.6 Z"
-                fill={C.stubble}
-                opacity={0.65}
-            />
+            <g clipPath={`url(#${uid}-face)`}>
+                {/* trimmed beard along the jaw, joined to a light moustache */}
+                <path
+                    d="M29 62 C31 72 34 77.4 40 77.6 C44 74.6 49 73.8 54 75.2 C59 73.8 64 74.6 68 77.6 C74 77.4 77 72 79 62 L80 98 L28 98 Z"
+                    fill={C.stubble}
+                    opacity={0.6}
+                />
+                <path d="M48 89.4 Q54 92 60 89.4 L58.4 96 L49.6 96 Z" fill={C.stubble} opacity={0.5} />
+                <path d="M29 50 C36 43 72 43 79 50 L79 40 L29 40 Z" fill={C.skinShade} opacity={0.35} />
+            </g>
+            <path d={face} fill="none" {...line} strokeWidth={2.2} />
+            <ellipse cx={37.6} cy={70} rx={3.8} ry={2.2} fill={C.blush} opacity={0.35} />
+            <ellipse cx={70.4} cy={70} rx={3.8} ry={2.2} fill={C.blush} opacity={0.35} />
 
-            <ellipse cx={55} cy={72} rx={4.5} ry={2.4} fill={C.blush} opacity={0.35} />
-            <ellipse cx={84.6} cy={72.6} rx={2.6} ry={2} fill={C.blush} opacity={0.35} />
-
-            {/* slicked-back hair: one silhouette, then strands and shine on top */}
-            <path
-                d="M48 52 C52 46 60 43 68 43 C77 43 84 45 88.5 50 L88.6 53 C83 48 76 46.5 68 46.5 C60 46.5 53 49 48.5 55 Z"
-                fill={C.skinShade}
-                opacity={0.35}
-            />
-            <path
-                d="M89 47 C95 41 94 32 88.5 26.5 C90.5 21 84.5 15 76.5 15 C71 11 62 11 56 14 C50 11.5 42 14.5 39 20 C32 22 28 30 29 37.5 C26 44 27 52 30 58 C31 65 34 70 37 74 C39 77 42 77 44 74 C44 70 44.5 64 45 58 C45.5 54 46.5 51 48 49 C52 44 59 41 68 41 C77 41 84 43 89 47 Z"
-                fill={C.hair}
-                stroke="var(--avatar-rim)"
-                strokeWidth={2.2}
-                strokeLinejoin="round"
-            />
+            {/* swept-back hair: one silhouette, then strands and shine on top */}
+            <path d={hair} fill={C.hair} stroke={C.hair} strokeWidth={1.4} strokeLinejoin="round" />
             <g fill="none" stroke={C.hairMid} strokeWidth={1.6} strokeLinecap="round">
-                <path d="M87 40 C82 35 76 34 70 35 C63 31 55 31 49 35 C43 37 39 42 36 49" />
-                <path d="M86 30 C80 23 70 21 62 23 C55 20 46 22 40 28 C36 31 33 36 32 42" />
-                <path d="M81 44 C74 40 66 40 59 42 C53 43 48 47 45 53" />
-                <path d="M33 50 C32 57 34 64 38 70" />
+                <path d="M52 40 C54 31 62 25 72 25" />
+                <path d="M57 43 C60 36 68 31.6 78 33" />
+                <path d="M66 45.4 C69 41 75 38.6 81 40" />
+                <path d="M47 41.6 C45 32 39 27 31 28" />
+                <path d="M41 44.6 C38 38 33 35.4 28 36.6" />
             </g>
             <g fill="none" stroke={C.hairShine} strokeWidth={2.2} strokeLinecap="round" opacity={0.85}>
-                <path d="M60 17.5 C67 15.5 74 17 79 20" />
-                <path d="M44 22 C41 24 38.5 27 37 31" />
-                <path d="M66 27 C71 26 76 27.5 80 30" />
+                <path d="M57 19 C62 16.4 69 17 73 20.4" />
+                <path d="M36 23.4 C39 19.6 43.6 17.6 48 17.4" />
             </g>
-
-            <path
-                d="M37.5 72 C35 76 35.5 80 39 81.5 C38.5 78.5 39.5 76 41.5 74.5 Z"
-                fill={C.hair}
-                stroke="var(--avatar-rim)"
-                strokeWidth={1.6}
-                strokeLinejoin="round"
-            />
-
-            {/* ear, in front of the hair behind it */}
-            <path d="M45.4 58 C40 55 36 58 36.5 64 C37 70 40 73 45.4 72" fill={C.skin} {...line} strokeWidth={2} />
-            <path
-                d="M43 61 C40 61 39.5 64.5 41.5 67"
-                fill="none"
-                stroke={C.skinShade}
-                strokeWidth={1.4}
-                strokeLinecap="round"
-            />
 
             {/* the lock that falls onto the forehead */}
             <path
-                d="M59 41.2 C53 43 49.6 47.6 49.8 52.6 C50 55 51.2 56.8 52.8 57.6 C52.2 54.8 52.6 51.8 54.6 49.2 C56.2 47.2 58.8 45.4 62.2 44 Z"
+                d="M53.4 40.4 C47 42 43.4 45.6 43 50.4 C45.4 47.4 49.6 46 55.6 45 Z"
                 fill={C.hair}
-                {...line}
-                strokeWidth={1.6}
+                stroke={C.hair}
+                strokeWidth={1.4}
+                strokeLinejoin="round"
             />
 
             {/* brows, eyes, nose */}
-            <g fill="none" stroke={C.hair} strokeWidth={3.3} strokeLinecap="round">
-                <path d={nearBrow} />
-                <path d={farBrow} strokeWidth={2.9} />
+            <g fill="none" stroke={C.hair} strokeWidth={3} strokeLinecap="round">
+                <path d={leftBrow} />
+                <path d={rightBrow} />
             </g>
-            <Eye
-                white="M50 62.2 Q57 56.6 65 61 Q58.4 66.4 50 62.2 Z"
-                lash={`M49.4 ${61.8 + lidDrop} Q57 ${55.6 + lidDrop} 65.6 ${60.4 + lidDrop} L67.2 ${59.4 + lidDrop}`}
-                lower="M51.4 63.8 Q58.4 66 64 63"
-                iris={[59, 61.7]}
-                r={3.2}
-                look={look}
-            />
-            <Eye
-                white="M72.6 61.6 Q78.2 57.2 83.6 60.6 Q78.8 65 72.6 61.6 Z"
-                lash={`M72.2 ${61.2 + lidDrop} Q78.2 ${56.2 + lidDrop} 84.2 ${60.1 + lidDrop}`}
-                lower="M73.8 63.2 Q78.8 64.8 83 62.4"
-                iris={[78.6, 61.5]}
-                r={2.8}
-                look={look}
-            />
-            <path
-                d="M84.6 66 C85.4 68 86.2 69.8 86.2 71 C85.4 72.8 83.2 73.2 81.2 72.4"
-                fill="none"
-                {...line}
-                strokeWidth={1.6}
-            />
-            <path d="M80.8 71.6 Q81.6 70.8 82.4 71.4" fill="none" {...line} strokeWidth={1} />
+            <Eye cx={42.6} look={look} lidDrop={lidDrop} />
+            <Eye cx={65.4} look={look} lidDrop={lidDrop} />
+            <path d="M50.4 70.4 Q54 73.4 57.6 70.4" fill="none" {...line} strokeWidth={1.7} />
 
             {/* mouth: while talking, alternate between open and the expression's resting mouth */}
             <g className="mouth-closed">{mouths[expression]}</g>
             {talking && (
                 <g className="mouth-open">
                     <path
-                        d="M70 79.4 Q75.2 79 80.6 79.2 Q78.2 85.6 73.8 85.2 Q70.6 84.2 70 79.4 Z"
+                        d="M48 79.4 Q54 78.8 60 79.4 Q59.4 86.8 54 86.8 Q48.6 86.8 48 79.4 Z"
                         fill={C.mouth}
                         {...line}
                         strokeWidth={1.6}
                     />
-                    <path d="M70.8 79.6 Q75.2 79.3 80 79.4 L79.4 80.9 Q75.2 81.2 71.2 81 Z" fill={C.teeth} />
+                    <path d="M49 79.9 Q54 79.4 59 79.9 L58.6 81.6 Q54 82 49.4 81.6 Z" fill={C.teeth} />
                 </g>
             )}
         </svg>
