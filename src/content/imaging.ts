@@ -4,6 +4,7 @@ import breastFigure from "@/assets/imaging/breast-ultrasound.webp";
 import fakdExample from "@/assets/imaging/fakd-lime.webp";
 import fakdFigure from "@/assets/imaging/fakd-xai.webp";
 import mriFigure from "@/assets/imaging/fast-mri.webp";
+import heartFigure from "@/assets/imaging/heart-few-labels.webp";
 import hippocampusFigure from "@/assets/imaging/hippocampus.webp";
 import lungFigure from "@/assets/imaging/lung-registration.webp";
 import mravitExample from "@/assets/imaging/mravit-lime.webp";
@@ -165,6 +166,23 @@ export const imagingProjects: ImagingProject[] = [
             "The statistical method and two U-Nets get the same 1 to 290 labelled scans. All are tested on 83 other people, on normal scans and with simulated changes of contrast, shading and noise.",
         result: "On normal scans, the U-Nets beat the statistical method for only two of three choices of a single labelled scan, and every time from three scans on. With 290 scans the normal U-Net fell from 0.94 to about 0.90 Dice on the changed scans. Varying the training images kept it at 0.92 or higher.",
         links: [{ label: "Code", href: repo("brain-tissue-segmentation") }],
+    },
+    {
+        id: "heart-segmentation-few-labels",
+        title: "Outlining the heart from one, three or ten examples",
+        meta: "Independent project · 3D segmentation and uncertainty",
+        figure: {
+            src: heartFigure,
+            alt: "Worst, median and best heart scan with the expert's and the network's outline",
+            caption:
+                "Worst, median and best test scan of networks trained on three examples. Yellow: expert. Blue: network. Data: Medical Segmentation Decathlon, CC BY-SA 4.0.",
+        },
+        problem:
+            "Outlining the left atrium by hand is slow, so labelled scans are rare. Learning from unlabelled scans first is a popular answer, and a network should also say when it is unsure.",
+        approach:
+            "3D U-Nets learn from 1, 3 or 10 outlines, with and without first filling in hidden parts of unlabelled hearts. Each network outlines a scan ten times, and where the answers differ it is unsure. Every setting is run six times.",
+        result: "Three outlines gave a Dice of 0.87. Pre-training did not reliably help: it was better in 4 of 6 runs with one outline, 1 of 6 with three and 2 of 6 with ten. With three outlines, checking the two least certain of ten scans found the worst one in 5 of 6 runs. The probabilities were too confident.",
+        links: [{ label: "Code", href: repo("heart-segmentation-few-labels") }],
     },
     {
         id: "skin-lesion-xai-check",
