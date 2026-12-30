@@ -2,8 +2,8 @@
 
 /*
  * Design rules (see DESIGN.md):
- * - One grey family (warm-neutral), one accent. The accent means "next" or "you are here": the PhD step of the
- *   research path, the credited spikes in Figure 1, the current page and the tour's highlight. Nothing else.
+ * - One grey family (warm-neutral), one accent. The accent means "next" or "you are here": the next step of
+ *   the research path, the current page and the tour's highlight. Nothing else.
  * - Rectangles are square. Circles exist only as the research path's nodes and in the avatar artwork.
  * - Serif for the argument (the question, step and paper titles); sans for everything else. No monospace.
  */
@@ -194,7 +194,7 @@ body {
 
 .avatar-arm {
     transform-box: view-box;
-    transform-origin: 97px 126px;
+    transform-origin: 105px 132px;
     animation: avatar-wave 0.9s ease-in-out infinite;
 }
 

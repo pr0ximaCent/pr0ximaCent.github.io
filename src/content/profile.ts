@@ -51,27 +51,13 @@ export const about: Prose[] = [
     ],
 ];
 
-/** One entry of evidence inside a chapter: a paper (by publication id) or other work. */
-export type ChapterEntry =
-    | { pubId: string; role?: string; summary: string }
-    | {
-          id: string;
-          title: string;
-          /** Label in the research path at the top; defaults to the title. */
-          short?: string;
-          meta?: string;
-          href?: string;
-          summary: string;
-      };
-
-export type Chapter = {
+/** One step of the research path. The body links to the paper's entry in the publication list, which has the details. */
+export type Step = {
     id: string;
     verb: string;
     question: string;
-    /** Shown under the step in the research path at the top of the page. */
-    body: string;
-    entries: ChapterEntry[];
-    /** The step that hasn't happened yet: the PhD. */
+    body: Prose;
+    /** The step that hasn't happened yet. */
     next?: boolean;
 };
 
@@ -80,90 +66,54 @@ export const research = {
         "How can we build intelligent systems that stay reliable when conditions are uncertain and the stakes are high?",
 };
 
-// The page is organized as the research argument: each step of the path becomes a chapter holding its evidence.
-export const chapters: Chapter[] = [
+export const steps: Step[] = [
     {
         id: "measure",
         verb: "Measure",
         question: "Does the model hold up?",
-        body: "Reliability of LLMs on real Bangladeshi legal questions, scored by automated metrics, LLM judges and licensed lawyers.",
-        entries: [
-            {
-                pubId: "legal-llm",
-                role: "First author",
-                summary:
-                    "Do LLMs answer real legal questions reliably in a low-resource language? We curated questions from Bangladeshi legal forums and compared automated metrics, LLM-as-judge scores and ratings from licensed lawyers, testing the differences with ANOVA and Tukey's HSD. I drafted most of the manuscript.",
-            },
+        body: [
+            "I tested language models on ",
+            { text: "real Bangladeshi legal questions", href: "#pub-legal-llm" },
+            ", comparing automated metrics and LLM judges with the ratings of licensed lawyers.",
         ],
     },
     {
         id: "explain",
         verb: "Explain",
-        question: "Can a model be accurate without using the evidence we expect?",
-        body: "Explainable vision transformers for cancer and brain-tumor imaging, and a framework for deciding when an explanation can be trusted.",
-        entries: [
-            {
-                pubId: "onco-xai",
-                summary:
-                    "A review and evaluation framework for deciding when an explanation from an oncology model can be trusted, covering manipulation, demographic bias, adversarial robustness and clinical validity. It organizes 132 candidate metrics into 3 dimensions, 12 categories and 36 criteria. Done with Deakin University.",
-            },
-            {
-                pubId: "mravit-xai",
-                summary:
-                    "A vision transformer with multi-resolution attention and cross-scale feature refinement for lung and colon cancer classification, with explainability analysis of what drives its predictions.",
-            },
-            {
-                pubId: "fakd-xai",
-                summary:
-                    "Feature-aligned knowledge distillation transfers a large model's representations to a smaller, efficient one for brain-tumor classification, with explainability analysis.",
-            },
+        question: "Does it use the right evidence?",
+        body: [
+            "Explainable models for ",
+            { text: "lung and colon cancer", href: "#pub-mravit-xai" },
+            " and ",
+            { text: "brain tumors", href: "#pub-fakd-xai" },
+            ", and a ",
+            { text: "framework", href: "#pub-onco-xai" },
+            " for deciding when an explanation can be trusted.",
         ],
     },
     {
         id: "ground",
         verb: "Ground",
         question: "Is every claim supported by the input?",
-        body: "Checking retrieved clinical phrases against the X-ray before a radiology report is written, and keeping generated requirements faithful to their specification.",
-        entries: [
-            {
-                pubId: "rerank-rrg",
-                role: "First author",
-                summary:
-                    "Retrieval-augmented report generation picks clinical phrases before a language model writes the report. I added a reranking stage that re-scores those phrases against the image, and removed comparison statements a single X-ray cannot support. Compared with the same pipeline without reranking, phrase-level F1 rose by up to 71.8% and ROUGE-L by 15.1%, and reports with unsupported content fell from 66.7% to 38.0%. The trade-off: the reports also mention fewer of the real findings.",
-            },
-            {
-                id: "sysmodeler",
-                title: "Faithful requirement extraction, in production",
-                short: "in production at SysModeler",
-                meta: "AI Engineer, SysModeler, Inc. · Jul 2025 – present",
-                href: "https://sysmodeler.ai",
-                summary:
-                    "Engineers upload an aerospace or automotive specification and get back a SysML v2 requirements model that compiles. The agentic extraction pipeline I built raised requirement coverage from about 13% to 96% and cut hallucinated requirements from about 86% to under 5%. Around it: a task-graph agent orchestrator with compile checks, a multi-provider LLM gateway with fallbacks and cost tracking, and retrieval grounding in the engineering documents.",
-            },
+        body: [
+            { text: "Rerank-RRG", href: "#pub-rerank-rrg" },
+            " checks retrieved phrases against the X-ray before a radiology report is written. Reports with unsupported content fell from 66.7% to 38.0%, though they also mention fewer of the real findings.",
         ],
     },
     {
         id: "learn",
         verb: "Learn",
-        question: "How do brains assign credit when feedback arrives late?",
-        body: "Neuromodulation and selective neural updating as computational models, compared with how artificial networks learn.",
-        next: true,
-        entries: [
-            {
-                id: "credit-assignment",
-                title: "Biologically grounded learning and credit assignment",
-                summary:
-                    "How mechanisms such as neuromodulation and selective neural updating help biological systems learn from delayed feedback, and how these principles can be explored through computational models.",
-            },
-            {
-                id: "learning-rules",
-                title: "Learning in biological and artificial systems",
-                summary:
-                    "How biologically inspired learning rules compare with the ways artificial networks learn, and whether biological principles can make AI systems more adaptive and reliable.",
-            },
+        question: "How do brains learn when feedback arrives late?",
+        body: [
+            "I want to study how neuromodulation and selective neural updating give credit to earlier activity, and what that can teach us about reliable AI.",
         ],
+        next: true,
     },
 ];
+
+/** Below the path: the way to the medical imaging page. */
+export const imagingTeaser =
+    "I also build and test models on open MRI, CT and ultrasound scans: reconstruction, registration, segmentation, and whether a model still works in a second hospital.";
 
 export const experience = {
     research: [

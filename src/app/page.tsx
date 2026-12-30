@@ -1,4 +1,3 @@
-import { Chapters } from "@/components/Chapters";
 import { Contact } from "@/components/Contact";
 import { About } from "@/components/About";
 import { Publications } from "@/components/Publications";
@@ -41,7 +40,6 @@ export default function Home() {
             <main id="main" className="mx-auto max-w-[1080px] px-5 sm:px-8">
                 <About cvHref={cvHref} photoSrc={photoSrc} />
                 <ResearchPath />
-                <Chapters />
                 <Publications />
                 <Experience />
                 <Honors />

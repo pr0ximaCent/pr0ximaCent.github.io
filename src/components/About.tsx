@@ -1,22 +1,7 @@
 import Image from "next/image";
 
-import { about, profile, type Prose } from "@/content/profile";
-
-function Paragraph({ parts }: { parts: Prose }) {
-    return (
-        <p>
-            {parts.map((part) =>
-                typeof part === "string" ? (
-                    part
-                ) : (
-                    <a key={part.href} className="link text-ink" href={part.href}>
-                        {part.text}
-                    </a>
-                ),
-            )}
-        </p>
-    );
-}
+import { Prose } from "@/components/Prose";
+import { about, profile } from "@/content/profile";
 
 /** The opening of the page: who this is and how to reach them, beside a plain-language account of the research. */
 export function About({ cvHref, photoSrc }: { cvHref?: string; photoSrc?: string }) {
@@ -80,7 +65,9 @@ export function About({ cvHref, photoSrc }: { cvHref?: string; photoSrc?: string
                 <h2 className="font-serif text-[1.75rem] leading-tight tracking-tight">About</h2>
                 <div className="mt-6 max-w-[68ch] space-y-5 text-[17px] leading-[1.75] text-ink-2">
                     {about.map((parts, i) => (
-                        <Paragraph key={i} parts={parts} />
+                        <p key={i}>
+                            <Prose parts={parts} />
+                        </p>
                     ))}
                     <p>
                         I&apos;m looking for a PhD position in NeuroAI or healthcare AI.{" "}

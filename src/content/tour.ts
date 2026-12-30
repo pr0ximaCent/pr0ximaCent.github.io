@@ -12,43 +12,37 @@ export type TourStop = {
     block?: ScrollLogicalPosition;
 };
 
-export const greeting = "Hi, I'm a pocket-sized Sabik. Want the 40-second version of this page?";
+export const greeting = "Hi, I'm Sabik. Want a 30-second tour of this page?";
 
 export const tourStops: TourStop[] = [
     {
         target: "question",
-        text: "Everything I work on comes back to one question: can AI stay reliable when the stakes are high?",
+        text: "Everything I work on comes back to one question: can we rely on AI when its mistakes are costly?",
         expression: "neutral",
         block: "center",
     },
     {
         target: "trajectory",
-        text: "I've come at it three ways: measuring reliability, checking explanations, and grounding what models generate. Next, I want to learn how brains handle it.",
+        text: "I work on it in steps: measure whether a model holds up, check what evidence it uses, and keep what it writes tied to its input.",
         expression: "think",
-        block: "center",
-    },
-    {
-        target: "work-rerank-rrg",
-        text: "My latest paper checks retrieved evidence against the X-ray before a radiology report is written. Phrase-level F1 went up by as much as 71.8%.",
-        expression: "proud",
         // Tall targets align to the top so the speech bubble at the bottom doesn't cover them.
         block: "start",
     },
     {
-        target: "work-sysmodeler",
-        text: "The same idea runs in production. At SysModeler, hallucinated requirements dropped from about 86% to under 5%.",
+        target: "step-ground",
+        text: "My latest paper checks each phrase against the X-ray before a report is written. Reports with unsupported content fell from 66.7% to 38%.",
         expression: "proud",
-        block: "start",
+        block: "center",
     },
     {
-        target: "credit-figure",
-        text: "This is what I want to study next: when a reward arrives late, how does a brain know which earlier activity earned it?",
+        target: "imaging",
+        text: "I also test models on open MRI, CT and ultrasound scans. One looked too good in a second hospital, until I saw that the drawn outlines gave the answer away.",
         expression: "think",
-        block: "start",
+        block: "center",
     },
     {
         target: "contact-actions",
-        text: "That's the short version. My CV is right here, and I'd love to hear from you.",
+        text: "That's the short version. Thanks for stopping by, and I'd love to hear from you!",
         expression: "wave",
         block: "center",
     },

@@ -7,7 +7,7 @@ export type Publication = {
     /** Empty while the paper is under double-blind review. */
     authors: string[];
     venue: string;
-    /** Short label used in the trajectory and the selected-work list. */
+    /** Short label for tight places. */
     venueShort: string;
     year: number;
     pages?: string;
