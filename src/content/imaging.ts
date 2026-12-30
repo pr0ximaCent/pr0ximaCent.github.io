@@ -1,6 +1,10 @@
+import breastOutlines from "@/assets/imaging/breast-outlines.webp";
+import breastFigure from "@/assets/imaging/breast-ultrasound.webp";
 import fakdExample from "@/assets/imaging/fakd-lime.webp";
 import fakdFigure from "@/assets/imaging/fakd-xai.webp";
+import mriFigure from "@/assets/imaging/fast-mri.webp";
 import hippocampusFigure from "@/assets/imaging/hippocampus.webp";
+import lungFigure from "@/assets/imaging/lung-registration.webp";
 import mravitExample from "@/assets/imaging/mravit-lime.webp";
 import mravitFigure from "@/assets/imaging/mravit-xai.webp";
 import posterPreview from "@/assets/imaging/rerank-rrg-poster.webp";
@@ -91,13 +95,68 @@ export const imagingPapers: ImagingPaper[] = [
 
 export const imagingProjects: ImagingProject[] = [
     {
+        id: "fast-mri-reconstruction",
+        title: "Faster MRI scans, and what they can hide",
+        meta: "Independent project · MRI reconstruction",
+        figure: {
+            src: mriFigure,
+            alt: "A brain slice with a small dark spot: visible in the full scan, gone in the U-Net's picture, visible again with the unrolled network",
+            caption:
+                "Four times faster scan. Top: the slice. Bottom: a dark spot added before the simulated scan. From left: full scan, U-Net, unrolled network. Data: OASIS-1.",
+        },
+        problem:
+            "Measuring only a quarter of the data makes an MRI scan four times shorter, but the picture has to be completed. A good quality score doesn't say whether something small was wiped out.",
+        approach:
+            "Four reconstructions get exactly the same measurements: zero-filling, compressed sensing with total variation, a U-Net and an unrolled network. A faint spot is added to every test slice to see how much of it is left.",
+        result: "On simulated scans of 83 unseen people at 8 times faster, the U-Net's pictures scored 4.3 dB higher than the naive ones but kept less of the spot (24% against 34% of its contrast). At 4 times faster, the unrolled network was best at both: 33.2 dB and 81%.",
+        links: [{ label: "Code", href: repo("fast-mri-reconstruction") }],
+    },
+    {
+        id: "lung-ct-registration",
+        title: "Matching breathed-out and breathed-in lungs",
+        meta: "Independent project · CT registration",
+        figure: {
+            src: lungFigure,
+            alt: "Two lung scans on top of each other before and after registration, and a map of how much each part of the lung grows",
+            caption: "A test patient. Orange and blue show where the two scans disagree. Data: Learn2Reg, CC BY 4.0.",
+        },
+        problem:
+            "Places inside the lung move by centimetres when a patient breathes in. Radiotherapy and follow-up scans need to know where each place went.",
+        approach:
+            "A B-spline method, direct optimisation of each pair and a coarse-to-fine network trained on 14 patients are compared on points placed by hand, in millimetres, with a check that no tissue folds over itself.",
+        result: "On three test patients with hand-placed points, the average error fell from 14.6 mm to 2.6 mm with optimisation, 4.7 mm with the best network and 5.9 mm with B-splines. Optimisation was better than those two in all 12 test patients; the network was about 50 times faster.",
+        links: [{ label: "Code", href: repo("lung-ct-registration") }],
+    },
+    {
+        id: "breast-ultrasound-external-test",
+        title: "Does a breast ultrasound model work in another hospital?",
+        meta: "Independent project · External validation",
+        figure: {
+            src: breastFigure,
+            alt: "Ultrasound images of benign and malignant breast lesions from two hospitals, with outlines",
+        },
+        example: {
+            src: breastOutlines,
+            alt: "Randomly picked lesion outlines: in the second hospital benign ones are smooth and malignant ones jagged",
+            caption:
+                "Bottom: outlines picked at random. In the second hospital, the drawn shape alone gives the diagnosis away. Data: BUS-BRA and BUSI, CC BY 4.0.",
+        },
+        problem:
+            "Models are usually tested on patients from the hospital they learned from. Another hospital has other machines and patients, and other people drawing the outlines.",
+        approach:
+            "Models trained on 1,064 patients in Brazil are tested unchanged on images from Egypt. One kind measures the drawn outline, the other looks at the picture. A control replaces every outline with a plain oval.",
+        result: "The outline-based model reached an AUC of 0.984 in the new hospital, better than at home (0.926), because of how the outlines were drawn. With ovals it fell to 0.828. The network, which only sees the picture, stayed level: 0.916 and 0.915.",
+        links: [{ label: "Code", href: repo("breast-ultrasound-external-test") }],
+    },
+    {
         id: "skin-lesion-xai-check",
         title: "Is the heatmap looking at the lesion?",
         meta: "Independent project · Code complete, full experiment not run yet",
         figure: {
             src: skinFigure,
             alt: "A skin lesion photo, an expert's outline, and two heatmaps drawn over the lesion",
-            caption: "Format example: these heatmaps come from a general photo model, before any training on skin images.",
+            caption:
+                "Format example: these heatmaps come from a general photo model, before any training on skin images.",
         },
         problem:
             "A heatmap over a skin lesion looks convincing even when it means nothing. Lesions usually sit in the middle of the photo, so a blob drawn in the center would find most of them too.",
