@@ -185,6 +185,23 @@ export const imagingProjects: ImagingProject[] = [
         links: [{ label: "Code", href: repo("heart-segmentation-few-labels") }],
     },
     {
+        id: "hippocampus-3d-segmentation",
+        title: "Hippocampus segmentation in 3D MRI",
+        meta: "Independent project · 3D segmentation and volume",
+        figure: {
+            src: hippocampusFigure,
+            alt: "The worst test scan: hippocampus outlined by the expert and by the model, on a slice and as 3D shapes",
+            caption:
+                "The worst of 42 test scans. Blue: front part. Orange: back part. Data: Medical Segmentation Decathlon, CC BY-SA 4.0; image shared under the same license.",
+        },
+        problem:
+            "The volume of the hippocampus matters because it shrinks in conditions such as Alzheimer's disease. One average overlap score can hide a few very bad scans, and a good score doesn't guarantee a correct volume.",
+        approach:
+            "A small 3D U-Net outlines the front and back parts. The evaluation always shows the worst scan next to the typical and best ones, and compares measured volume with the expert's, scan by scan.",
+        result: "On 42 scans of 26 unseen people the mean Dice was 0.87, and 0.79 on the worst scan. The volume came out 3.6% too large on average, and 6.5% for the smallest third. The scans turned out to be pairs from the same brain, so the data had to be split by person.",
+        links: [{ label: "Code", href: repo("hippocampus-3d-segmentation") }],
+    },
+    {
         id: "skin-lesion-xai-check",
         title: "Is the heatmap looking at the lesion?",
         meta: "Independent project · Code complete, full experiment not run yet",
@@ -199,21 +216,5 @@ export const imagingProjects: ImagingProject[] = [
         approach:
             "Three checks a meaningless heatmap should fail: does it point at the lesion better than a center blob, does it fall apart when the model's weights are scrambled, and does the model's confidence match its accuracy?",
         links: [{ label: "Code", href: repo("skin-lesion-xai-check") }],
-    },
-    {
-        id: "hippocampus-3d-segmentation",
-        title: "Hippocampus segmentation in 3D MRI",
-        meta: "Independent project · Code complete, full experiment not run yet",
-        figure: {
-            src: hippocampusFigure,
-            alt: "An MRI slice, the expert's outline of the hippocampus, and the same labels as a 3D shape",
-            caption:
-                "An expert's labels, not model output. Data: Medical Segmentation Decathlon, CC BY-SA 4.0; image shared under the same license.",
-        },
-        problem:
-            "The volume of the hippocampus matters because it shrinks in conditions such as Alzheimer's disease. One average overlap score can hide a few very bad scans, and a good score doesn't guarantee a correct volume.",
-        approach:
-            "A small 3D U-Net outlines the front and back parts. The evaluation always shows the worst scan next to the typical and best ones, and compares measured volume with the expert's, scan by scan.",
-        links: [{ label: "Code", href: repo("hippocampus-3d-segmentation") }],
     },
 ];
