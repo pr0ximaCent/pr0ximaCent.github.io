@@ -15,15 +15,15 @@ All text lives in `src/content/`. Components only lay it out.
 
 | File | What's in it |
 |---|---|
-| `profile.ts` | Your intro line and links, the research question, the four chapters (Measure, Explain, Ground, Learn) and the evidence in each, experience, and the short honors list |
-| `publications.ts` | Every paper. The counts on the page ("9 published", "1 under review") are computed from this list, and chapters refer to papers by `id`. |
+| `profile.ts` | Your intro line and links, the research question, the four short steps (Measure, Explain, Ground, Learn), experience, and the short honors list |
+| `publications.ts` | Every paper. The counts on the page ("9 published", "1 under review") are computed from this list, and the research steps link to a paper with `#pub-<id>`. |
 | `tour.ts` | What the avatar says at each stop, and which element it scrolls to (`target` is an element `id`). |
 | `imaging.ts` | The `/medical-imaging` page: figures, problem, approach, result and links. Papers take their title, authors and venue from `publications.ts`; pictures live in `src/assets/imaging/`. |
 | `more.ts` | The secondary pages: `/projects` (cards with a picture from `src/assets/projects/`), `/activities` (leadership, teaching, volunteering, training, competitive programming, certifications) and `/honors` (the full archive). The tour doesn't visit these. |
 
 A paper that was given at a conference but isn't in the proceedings yet has the status `presented`.
 
-Moving a paper from "under review" to "published" means changing its `status` (and adding `href`, `pages`, `venue`). The publication groups, counts and chapter labels update on their own.
+Moving a paper from "under review" to "published" means changing its `status` (and adding `href`, `pages`, `venue`). The publication groups and counts update on their own.
 
 Visual rules (one accent, square corners, no monospace) are in [DESIGN.md](DESIGN.md).
 
@@ -36,7 +36,7 @@ Both are checked at build time, so a missing file never becomes a broken link.
 
 ## The avatar tour
 
-`src/components/tour/Tour.tsx` runs it, and `src/components/tour/Avatar.tsx` draws Sabik as a cartoon SVG character (three-quarter view, drawn from a photo) with four expressions (neutral, think, proud, wave), blinking and a talking mouth. Its colors are fixed so it looks the same in both themes; only the hair outline (`--avatar-rim`) lightens in dark mode.
+`src/components/tour/Tour.tsx` runs it, and `src/components/tour/Avatar.tsx` draws Sabik as a cartoon SVG character (facing the viewer) with four expressions (neutral, think, proud, wave), blinking and a talking mouth. Its colors are fixed so it looks the same in both themes; only the hair outline (`--avatar-rim`) lightens in dark mode.
 
 - First visit: the avatar pops up after 1.4 s and *offers* the tour ("Show me" or "I'll browse"). It never blocks the page.
 - After that (stored in `localStorage`), it waits quietly at the bottom left. Clicking it reopens the tour.
