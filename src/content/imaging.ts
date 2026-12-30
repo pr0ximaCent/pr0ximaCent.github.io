@@ -1,3 +1,4 @@
+import brainTissueFigure from "@/assets/imaging/brain-tissue.webp";
 import breastOutlines from "@/assets/imaging/breast-outlines.webp";
 import breastFigure from "@/assets/imaging/breast-ultrasound.webp";
 import fakdExample from "@/assets/imaging/fakd-lime.webp";
@@ -147,6 +148,23 @@ export const imagingProjects: ImagingProject[] = [
             "Models trained on 1,064 patients in Brazil are tested unchanged on images from Egypt. One kind measures the drawn outline, the other looks at the picture. A control replaces every outline with a plain oval.",
         result: "The outline-based model reached an AUC of 0.984 in the new hospital, better than at home (0.926), because of how the outlines were drawn. With ovals it fell to 0.828. The network, which only sees the picture, stayed level: 0.916 and 0.915.",
         links: [{ label: "Code", href: repo("breast-ultrasound-external-test") }],
+    },
+    {
+        id: "brain-tissue-segmentation",
+        title: "How many labelled brain scans does a network need?",
+        meta: "Independent project · MRI segmentation",
+        figure: {
+            src: brainTissueFigure,
+            alt: "A brain slice with uneven brightness, the reference tissue labels, and the answers of two networks",
+            caption:
+                "A test slice with simulated coil shading, and networks trained on 30 scans. Blue: cortex. Orange: deep grey matter. White: white matter. Red: fluid. Data: OASIS-1.",
+        },
+        problem:
+            "Labelling brain tissue by hand is slow, and a network trained on one scanner can fail on the next. An older statistical method needs few labels and measures brightness again for every scan.",
+        approach:
+            "The statistical method and two U-Nets get the same 1 to 290 labelled scans. All are tested on 83 other people, on normal scans and with simulated changes of contrast, shading and noise.",
+        result: "On normal scans, the U-Nets beat the statistical method for only two of three choices of a single labelled scan, and every time from three scans on. With 290 scans the normal U-Net fell from 0.94 to about 0.90 Dice on the changed scans. Varying the training images kept it at 0.92 or higher.",
+        links: [{ label: "Code", href: repo("brain-tissue-segmentation") }],
     },
     {
         id: "skin-lesion-xai-check",
